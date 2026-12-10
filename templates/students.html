@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}All Students - Student Management{% endblock %}
+{% block page_title %}All Students{% endblock %}
+
+{% block content %}
+<section class="card">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Student records</p>
+            <h2>All Students</h2>
+        </div>
+        <a class="button primary" href="{{ url_for('add_student_page') }}">Add Student</a>
+    </div>
+
+    {% if students %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Serial Number</th>
+                        <th>Student Name</th>
+                        <th>Roll Number</th>
+                        <th>Marks</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                        <tr>
+                            <td data-label="Serial Number">{{ loop.index }}</td>
+                            <td data-label="Student Name">{{ student["Name"] }}</td>
+                            <td data-label="Roll Number">{{ student["Roll Number"] }}</td>
+                            <td data-label="Marks">{{ student["Marks"] }}</td>
+                            <td data-label="Actions">
+                                <form class="delete-form" method="post"
+                                      action="{{ url_for('delete_student_route') }}">
+                                    <input type="hidden" name="roll_number"
+                                           value="{{ student['Roll Number'] }}">
+                                    <button class="button danger" type="submit">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>No students found</h3>
+            <p>Add a student or verify the CSV file contains valid records.</p>
+            <a class="button primary" href="{{ url_for('add_student_page') }}">Add Student</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

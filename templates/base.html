@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Student Management{% endblock %}</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <span class="brand-icon" aria-hidden="true">SM</span>
+                <span>Student Management</span>
+            </div>
+            <nav aria-label="Main navigation">
+                <a href="{{ url_for('dashboard') }}"
+                   class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
+                    Dashboard
+                </a>
+                <a href="{{ url_for('students') }}"
+                   class="{% if request.endpoint == 'students' %}active{% endif %}">
+                    All Students
+                </a>
+                <a href="{{ url_for('add_student_page') }}"
+                   class="{% if request.endpoint == 'add_student_page' %}active{% endif %}">
+                    Add Student
+                </a>
+                <a href="{{ url_for('search_student_page') }}"
+                   class="{% if request.endpoint == 'search_student_page' %}active{% endif %}">
+                    Search Student
+                </a>
+            </nav>
+        </aside>
+
+        <div class="page-area">
+            <header class="top-header">
+                <button class="menu-button" id="menu-button" type="button"
+                        aria-label="Toggle navigation" aria-expanded="false">
+                    Menu
+                </button>
+                <div>
+                    <p class="eyebrow">Student Management System</p>
+                    <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+                </div>
+                <p class="welcome">Welcome to your administration dashboard.</p>
+            </header>
+
+            <main>
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="flash-list" aria-live="polite">
+                            {% for category, message in messages %}
+                                <div class="flash {{ category }}">{{ message }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

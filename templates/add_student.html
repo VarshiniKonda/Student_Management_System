@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Add Student - Student Management{% endblock %}
+{% block page_title %}Add Student{% endblock %}
+
+{% block content %}
+<section class="card form-card">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">Student registration</p>
+            <h2>Add a New Student</h2>
+        </div>
+        <a class="text-link" href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </div>
+
+    <form method="post" action="{{ url_for('add_student_page') }}" id="student-form">
+        <div class="form-grid">
+            <label>
+                Student Name
+                <input type="text" name="name" required
+                       value="{{ form_data.get('name', '') }}"
+                       autocomplete="name">
+            </label>
+            <label>
+                Roll Number
+                <input type="text" name="roll_number" required
+                       value="{{ form_data.get('roll_number', '') }}"
+                       autocomplete="off">
+            </label>
+            <label>
+                Marks (0-100)
+                <input type="number" name="marks" required min="0" max="100"
+                       step="any" value="{{ form_data.get('marks', '') }}">
+            </label>
+        </div>
+        <div class="form-actions">
+            <button class="button primary" type="submit">Add Student</button>
+            <button class="button secondary" type="reset" id="clear-form">Clear Form</button>
+        </div>
+    </form>
+</section>
+{% endblock %}
